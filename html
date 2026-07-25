@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Pizza Time Waiter Pro</title>
+  <!-- FontAwesome (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #f9f3f0;
+      min-height: 100vh;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    #app {
+      max-width: 1100px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 36px 36px 24px 24px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+      padding: 20px 16px 30px;
+      position: relative;
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #f0e3de;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand i {
+      font-size: 2rem;
+      color: #d71a1a;
+    }
+
+    .brand h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #b10f0f;
+      letter-spacing: -0.5px;
+    }
+
+    .waiter-info {
+      background: #d71a1a10;
+      padding: 8px 18px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #a00;
+      font-weight: 600;
+      border: 1px solid #d71a1a30;
+    }
+
+    .waiter-info i {
+      font-size: 1.2rem;
+    }
+
+    /* search */
+    .search-box {
+      margin: 18px 0 20px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 14px 20px 14px 50px;
+      border: none;
+      border-radius: 60px;
+      background: #f5eeeb;
+      font-size: 1rem;
+      outline: 2px solid transparent;
+      transition: 0.2s;
+    }
+
+    .search-box input:focus {
+      outline-color: #d71a1a;
+      background: #fff;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #b10f0f;
+      font-size: 1.2rem;
+    }
+
+    /* categories grid */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 14px;
+      margin: 16px 0 20px;
+    }
+
+    .cat-card {
+      background: #fcf7f5;
+      border-radius: 28px;
+      padding: 18px 6px;
+      text-align: center;
+      border: 1px solid #ecdcd6;
+      transition: 0.15s;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+    }
+
+    .cat-card i {
+      font-size: 2.4rem;
+      color: #b10f0f;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .cat-card span {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #2d1c16;
+    }
+
+    .cat-card:active {
+      background: #d71a1a10;
+      border-color: #d71a1a;
+      transform: scale(0.96);
+    }
+
+    /* product cards */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .product-card {
+      background: #fdfaf8;
+      border-radius: 24px;
+      padding: 14px 12px 16px;
+      border: 1px solid #e8ddd8;
+      transition: 0.12s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+
+    .product-card:active {
+      background: #f3e8e3;
+      transform: scale(0.97);
+    }
+
+    .product-card .img-placeholder {
+      background: #dce3e8;
+      height: 90px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4d3a32;
+      font-size: 2.4rem;
+      background: #ece1db;
+    }
+
+    .product-card .pname {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #2d1c16;
+      margin-bottom: 4px;
+    }
+
+    .product-card .pdesc {
+      font-size: 0.78rem;
+      color: #6b544a;
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .product-card .pmeta {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #a00;
+      font-weight: 600;
+    }
+
+    /* detail view */
+    .detail-view {
+      background: #fcf7f5;
+      border-radius: 32px;
+      padding: 22px 18px;
+      margin: 10px 0 20px;
+      border: 1px solid #ecdcd6;
+    }
+
+    .detail-view .back-btn {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      color: #b10f0f;
+      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .detail-view .back-btn i {
+      font-size: 1.8rem;
+    }
+
+    .detail-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #1f130e;
+    }
+
+    .detail-desc {
+      color: #4d3a32;
+      margin: 6px 0 12px;
+    }
+
+    .detail-ingredients {
+      background: #f2e8e3;
+      padding: 16px;
+      border-radius: 20px;
+      margin: 12px 0;
+    }
+
+    .detail-ingredients h4 {
+      margin-bottom: 6px;
+      color: #7a2a1a;
+    }
+
+    .detail-ingredients ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+    }
+
+    .detail-ingredients ul li {
+      font-size: 0.95rem;
+    }
+
+    .size-selector {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 14px 0;
+    }
+
+    .size-selector label {
+      background: #f0e4de;
+      padding: 6px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .size-selector input[type="radio"] {
+      accent-color: #b10f0f;
+      width: 18px;
+      height: 18px;
+    }
+
+    .extras-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin: 10px 0;
+    }
+
+    .extras-grid label {
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .remove-check {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      margin: 8px 0 12px;
+    }
+
+    .remove-check label {
+      font-size: 0.9rem;
+      color: #4d2f24;
+    }
+
+    .add-btn {
+      background: #b10f0f;
+      border: none;
+      color: white;
+      font-weight: 700;
+      font-size: 1.2rem;
+      padding: 16px 28px;
+      border-radius: 60px;
+      width: 100%;
+      margin: 14px 0 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+
+    .add-btn:active {
+      background: #8b0c0c;
+      transform: scale(0.97);
+    }
+
+    /* cart */
+    .cart-section {
+      background: #fcf7f5;
+      border-radius: 32px;
+      padding: 18px 14px;
+      border: 1px solid #ecdcd6;
+      margin-top: 20px;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #2d1c16;
+    }
+
+    .cart-item {
+      background: white;
+      padding: 12px 14px;
+      border-radius: 20px;
+      margin: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border: 1px solid #e0d3cc;
+    }
+
+    .cart-item .item-info {
+      flex: 2;
+      min-width: 140px;
+    }
+
+    .cart-item .item-info strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .cart-item .item-info .notes {
+      font-size: 0.75rem;
+      color: #7a4d3a;
+    }
+
+    .cart-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-actions button {
+      background: #f0e4de;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 30px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #3d241b;
+      cursor: pointer;
+    }
+
+    .cart-actions .qty {
+      font-weight: 700;
+      min-width: 28px;
+      text-align: center;
+    }
+
+    .delete-item {
+      color: #b10f0f;
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+
+    .empty-cart {
+      text-align: center;
+      color: #6b544a;
+      padding: 20px;
+    }
+
+    /* helper */
+    .hidden {
+      display: none !important;
+    }
+
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mt-10 { margin-top: 10px; }
+    .mb-10 { margin-bottom: 10px; }
+
+    /* RTL fine */
+    @media (max-width: 500px) {
+      .brand h1 { font-size: 1.4rem; }
+      .waiter-info { font-size: 0.8rem; padding: 4px 12px; }
+      .categories-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+<div id="app">
+  <!-- header -->
+  <div class="header">
+    <div class="brand">
+      <i class="fas fa-pizza-slice"></i>
+      <h1>Pizza Time</h1>
+    </div>
+    <div class="waiter-info">
+      <i class="fas fa-user-tie"></i> نادر • نابلس
+    </div>
+  </div>
+
+  <!-- search -->
+  <div class="search-box">
+    <i class="fas fa-search"></i>
+    <input type="text" id="searchInput" placeholder="ابحث في المنيو..." aria-label="بحث">
+  </div>
+
+  <!-- main views -->
+  <div id="homeView">
+    <div class="categories-grid" id="categoriesContainer"></div>
+    <div id="productListContainer"></div>
+  </div>
+
+  <!-- detail view (hidden) -->
+  <div id="detailView" class="detail-view hidden">
+    <button class="back-btn" id="detailBackBtn"><i class="fas fa-arrow-right"></i> رجوع</button>
+    <div id="detailContent"></div>
+  </div>
+
+  <!-- cart -->
+  <div class="cart-section" id="cartSection">
+    <div class="cart-header">
+      <span><i class="fas fa-shopping-cart"></i> الطلب الحالي</span>
+      <span id="cartCount">0</span>
+    </div>
+    <div id="cartItemsContainer">
+      <div class="empty-cart">الطلب فارغ</div>
+    </div>
+  </div>
+</div>
+<script>
+  // -------------------------------------------------------------------------
+  // menu.js content (embedded) – full menu based on provided images & notes
+  // -------------------------------------------------------------------------
+  const MENU = {
+    pizza: {
+      category: '🍕 بيتزا',
+      items: [
+        { id: 'p1', name: 'مرجريتا', desc: 'صلصة طماطم، جبنة موزاريلا، زعتر فارسي.', ingredients: ['صلصة طماطم', 'جبنة موزاريلا', 'زعتر فارسي'], sizes: { S: 28, M: 40, L: 50, XL: 60 }, extras: ['جبنة موزاريلا +5', 'فطر طازج +5', 'صوص كريما +5'] },
+        { id: 'p2', name: 'سلامي', desc: 'صلصة طماطم، جبنة موزاريلا، سلامي، زعتر فارسي.', ingredients: ['صلصة طماطم', 'جبنة موزاريلا', 'سلامي', 'زعتر فارسي'], sizes: { S: 32, M: 45, L: 55 }, extras: ['جبنة موزاريلا +5', 'فطر طازج +5'] },
+        { id: 'p3', name: 'خضار', desc: 'صلصة طماطم، جبنة موزاريلا، فطر طازج، فلفل حلو، زيتون أسود وأخضر، ذرة، زعتر.', ingredients: ['صلصة طماطم', 'جبنة موزاريلا', 'فطر طازج', 'فلفل حلو', 'زيتون أسود', 'زيتون أخضر', 'ذرة', 'زعتر فارسي'], sizes: { S: 35, M: 48, L: 58 }, extras: ['جبنة موزاريلا +5', 'فطر طازج +5'] },
+        { id: 'p4', name: 'الأجبان', desc: 'أربعة أنواع من الجبنة: موزاريلا، عيمك، جبنة بيضاء، تشدر كريمية، صلصة طماطم، زعتر.', ingredients: ['جبنة موزاريلا', 'جبنة عيمك', 'جبنة بيضاء', 'جبنة تشدر كريمية', 'صلصة طماطم', 'زعتر فارسي'], sizes: { S: 38, M: 52, L: 62 }, extras: ['جبنة موزاريلا +5'] },
+        { id: 'p5', name: 'الفصول الأربعة', desc: 'أربعة أنواع: خضار، سلامي، دجاج مع خضار، مرجريتا.', ingredients: ['خضار مشكلة', 'سلامي', 'دجاج', 'مرجريتا', 'صلصة طماطم', 'جبنة موزاريلا'], sizes: { S: 38, M: 52, L: 62 }, extras: ['جبنة موزاريلا +5', 'دجاج +7'] },
+        { id: 'p6', name: 'تايم الايطالية', desc: 'صلصة طماطم، جبنة موزاريلا، روست بيف، فطر طازج، فلفل حلو، زيتون، بصل أحمر، زعتر.', ingredients: ['صلصة طماطم', 'جبنة موزاريلا', 'روست بيف', 'فطر طازج', 'فلفل حلو', 'زيتون أسود', 'زيتون أخضر', 'بصل أحمر', 'زعتر فارسي'], sizes: { S: 38, M: 52, L: 62 }, extras: ['جبنة موزاريلا +5', 'فطر طازج +5'] },
+        { id: 'p7', name: 'سوبر سوبريم', desc: 'سلامي عجل وتيركي، صلصة طماطم، موزاريلا، فطر، فلفل، زيتون، ذرة، زعتر.', ingredients: ['سلامي عجل', 'تيركي', 'صلصة طماطم', 'جبنة موزاريلا', 'فطر طازج', 'فلفل حلو', 'زيتون أسود', 'زيتون أخضر', 'ذرة', 'زعتر فارسي'], sizes: { S: 38, M: 52, L: 62 }, extras: ['جبنة موزاريلا +5', 'فطر طازج +5', 'لحوم +7'] },
+        { id: 'p8', name: 'عشاق النكهة القوية', desc: 'صلصة طماطم، موزاريلا، روست بيف، شيري، فلفل أخضر حار، فلفل حلو، بصل أحمر، زعتر.', ingredients: ['صلصة طماطم', 'جبنة موزاريلا', 'روست بيف', 'شيري', 'فلفل أخضر حار', 'فلفل حلو', 'بصل أحمر', 'زعتر فارسي'], sizes: { S: 38, M: 52, L: 62 }, extras: ['جبنة موزاريلا +5', 'فطر طازج +5'] },
+        { id: 'p9', name: 'محبي الدجاج', desc: 'صلصة طماطم، موزاريلا، دجاج مشوي، فطر، فلفل، زيتون، ذرة، زعتر.', ingredients: ['صلصة طماطم', 'جبنة موزاريلا', 'دجاج مشوي', 'فطر طازج', 'فلفل حلو', 'زيتون أسود', 'زيتون أخضر', 'ذرة', 'زعتر فارسي'], sizes: { S: 38, M: 52, L: 62 }, extras: ['جبنة موزاريلا +5', 'فطر طازج +5'] },
+        { id: 'p10', name: 'دجاج باربيكيو', desc: 'صلصة طماطم أو باربيكيو، موزاريلا، دجاج مدخن، فطر، فلفل، رانش باربيكيو، زعتر.', ingredients: ['صلصة طماطم/باربيكيو', 'جبنة موزاريلا', 'دجاج مشوي مدخن', 'فطر طازج', 'فلفل حلو', 'رانش صوص باربيكيو', 'زعتر فارسي'], sizes: { S: 38, M: 52, L: 62 }, extras: ['جبنة موزاريلا +5', 'فطر طازج +5'] },
+        { id: 'p11', name: 'تونا', desc: 'صلصة طماطم، جبنة موزاريلا، تونا، زيتون، ذرة، زعتر.', ingredients: ['صلصة طماطم', 'جبنة موزاريلا', 'تونا', 'زيتون أسود', 'زيتون أخضر', 'ذرة', 'زعتر فارسي'], sizes: { S: 38, M: 52, L: 62 }, extras: ['جبنة موزاريلا +5'] }
+      ]
+    },
+    burger: {
+      category: '🍔 برجر',
+      items: [
+        { id: 'b1', name: 'بيف برغر', desc: '160 غرام لحم عجل مشوي، صلصة الألف جزيرة، خس، طماطم، مخلل، بصل، كاتشب.', ingredients: ['لحم عجل 160غ', 'صلصة الألف جزيرة', 'خس', 'طماطم', 'مخلل', 'بصل', 'كاتشب'], sizes: { 'وجبة': 29, 'ساندويش': 23 }, extras: ['جبنة شيدر +4', 'فطر طازج +5', 'كيرلي/ودجز +6'] },
+        { id: 'b2', name: 'ماشروم وايت صوص', desc: '160 غرام لحم عجل مشوي مع جبنة موزاريلا وفطر طازج.', ingredients: ['لحم عجل 160غ', 'جبنة موزاريلا', 'فطر طازج'], sizes: { 'وجبة': 28, 'ساندويش': 22 }, extras: ['جبنة شيدر +4', 'فطر طازج +5'] },
+        { id: 'b3', name: 'تايم برغر مع روست بيف', desc: '160غ لحم عجل، جبنة تشدر، روست عجل، ألف جزيرة، فطر، خس، طماطم، مخلل، بصل مشوي، باربكيو، كاتشب.', ingredients: ['لحم عجل 160غ', 'جبنة تشدر', 'روست عجل', 'صلصة الألف جزيرة', 'فطر طازج', 'خس', 'طماطم', 'مخلل', 'بصل مشوي', 'باربكيو صوص', 'كاتشب'], sizes: { 'وجبة': 34, 'ساندويش': 28 }, extras: ['جبنة شيدر +4', 'فطر طازج +5'] },
+        { id: 'b4', name: 'كريسبي تشكن برغر', desc: 'قطعتان من كريسبي الدجاج المقرمش، ألف جزيرة، خس، طماطم، مخلل، كاتشب.', ingredients: ['دجاج كريسبي (قطعتان)', 'صلصة الألف جزيرة', 'خس', 'طماطم', 'مخلل', 'كاتشب'], sizes: { 'وجبة': 28, 'ساندويش': 22 }, extras: ['جبنة شيدر +4', 'فطر طازج +5', 'شريحة لحم +10'] }
+      ]
+    },
+    pizzaburger: {
+      category: '🍕 برجر بيتزا',
+      items: [
+        { id: 'pb1', name: 'بيف كلاسيك', desc: '160 غرام لحم عجل مشوي، جبنة موزاريلا، تشدر، صوص باربكيو، كاتشب داخل عجينة بيتزا.', ingredients: ['لحم عجل 160غ', 'جبنة موزاريلا', 'جبنة تشدر', 'صوص باربكيو', 'كاتشب', 'عجينة بيتزا'], sizes: { 'وجبة': 30 }, extras: ['بطاطا مقلية +5', 'جبنة موزاريلا +5'] },
+        { id: 'pb2', name: 'سوبريم', desc: '160 غرام لحم عجل مشوي مع صلصة الكريمة والفطر الطازج.', ingredients: ['لحم عجل 160غ', 'صلصة الكريمة', 'فطر طازج', 'عجينة بيتزا'], sizes: { 'وجبة': 32 }, extras: ['بطاطا مقلية +5', 'جبنة موزاريلا +5'] },
+        { id: 'pb3', name: 'ماشروم وايت صوص', desc: '160 غرام لحم عجل، جبنة موزاريلا، تشدر، صلصة كريمة، فطر طازج داخل عجينة بيتزا.', ingredients: ['لحم عجل 160غ', 'جبنة موزاريلا', 'جبنة تشدر', 'صلصة الكريمة', 'فطر طازج', 'عجينة بيتزا'], sizes: { 'وجبة': 35 }, extras: ['بطاطا مقلية +5'] },
+        { id: 'pb4', name: 'ماكسيكان', desc: '160 غرام لحم عجل، موزاريلا، شيدر، شيبس ناتشوز، هالبينو، صوص تاكو داخل عجينة بيتزا.', ingredients: ['لحم عجل 160غ', 'جبنة موزاريلا', 'جبنة شيدر', 'شيبس ناتشوز', 'هالبينو', 'صوص تاكو', 'عجينة بيتزا'], sizes: { 'وجبة': 35 }, extras: ['بطاطا مقلية +5'] }
+      ]
+    },
+    pasta: {
+      category: '🍝 باستا',
+      items: [
+        { id: 'pa1', name: 'ماك آند تشيز', desc: 'بايب ريجاتي باستا ممزوجة بذوبان جبنة التشدر والكريمة، يعلوها رشات من جبنة الموزاريلا.', ingredients: ['بايب ريجاتي باستا', 'جبنة تشدر', 'كريمة', 'جبنة موزاريلا'], sizes: { 'طبق': 35 }, extras: ['فطر طازج +5', 'موزاريلا +5', 'صوص كريما +5'] },
+        { id: 'pa2', name: 'تشكن ماك آند تشيز', desc: 'دجاج مقرمش، بايب ريجاتي باستا، جبنة تشدر، كريمة، موزاريلا.', ingredients: ['دجاج مقرمش', 'بايب ريجاتي باستا', 'جبنة تشدر', 'كريمة', 'جبنة موزاريلا'], sizes: { 'طبق': 40 }, extras: ['فطر طازج +5', 'موزاريلا +5', 'صوص كريما +5'] },
+        { id: 'pa3', name: 'سبايسي تشكن ماك', desc: 'ماك أند تشيز سبايسي مع دجاج.', ingredients: ['دجاج', 'بايب ريجاتي', 'جبنة تشدر', 'كريمة', 'موزاريلا', 'بهارات حارة'], sizes: { 'طبق': 40 }, extras: ['فطر طازج +5', 'دجاج +7'] }
+      ]
+    },
+    appetizers: {
+      category: '🍟 مقبلات',
+      items: [
+        { id: 'a1', name: 'أصابع جبنة موزاريلا', desc: 'أصابع جبنة موزاريلا مغلفة بالفرشلة، مقلية، تقدم مع صلصة الألف جزيرة.', ingredients: ['جبنة موزاريلا', 'فرشلة', 'صلصة الألف جزيرة'], sizes: { 'طبق': 18 }, extras: [] },
+        { id: 'a2', name: 'أصابع دجاج بالفرشلة', desc: 'أصابع دجاج مغلفة بالفرشلة، مقلية، مع صلصة الألف جزيرة.', ingredients: ['دجاج', 'فرشلة', 'صلصة الألف جزيرة'], sizes: { 'طبق': 18 }, extras: [] },
+        { id: 'a3', name: 'حلقات البصل', desc: 'حلقات بصل مغلفة بالفرشلة، مقلية، مع صلصة الألف جزيرة.', ingredients: ['بصل', 'فرشلة', 'صلصة الألف جزيرة'], sizes: { 'طبق': 16 }, extras: [] },
+        { id: 'a4', name: 'خبز ثوم كلاسيك', desc: 'قطع خبز بالثوم والزبدة والزعتر الفارسي.', ingredients: ['خبز', 'ثوم', 'زبدة', 'زعتر فارسي'], sizes: { 'طبق': 10 }, extras: [] },
+        { id: 'a5', name: 'بطاطا مقلية', desc: 'بطاطا مقلية مقرمشة.', ingredients: ['بطاطا', 'زيت'], sizes: { 'صغير': 10, 'كبير': 16 }, extras: [] },
+        { id: 'a6', name: 'بطاطا ودجز', desc: 'بطاطا ودجز مع صلصة الألف جزيرة.', ingredients: ['بطاطا', 'صلصة الألف جزيرة'], sizes: { 'طبق': 16 }, extras: [] },
+        { id: 'a7', name: 'بطاطا تويستر', desc: 'بطاطا تويستر مع صلصة الألف جزيرة.', ingredients: ['بطاطا تويستر', 'صلصة الألف جزيرة'], sizes: { 'طبق': 18 }, extras: [] },
+        { id: 'a8', name: 'بوبكورن فيجي', desc: 'كرات بطاطا مقلية مع جبنة تشيدر.', ingredients: ['بطاطا', 'جبنة تشيدر'], sizes: { 'طبق': 16 }, extras: [] },
+        { id: 'a9', name: 'بلوز فرياز', desc: 'بطاطا مقلية مع جبنة تشيدر، كريمة، بيروني عجل، موزاريلا.', ingredients: ['بطاطا', 'جبنة تشيدر', 'كريمة', 'بيروني عجل', 'موزاريلا'], sizes: { 'طبق': 30 }, extras: ['هالبينو +2'] }
+      ]
+    },
+    wings: {
+      category: '🍗 جوانح',
+      items: [
+        { id: 'w1', name: 'أجنحة دجاج مشوي (عادي)', desc: 'أجنحة دجاج مشوية بالطريقة الكلاسيكية.', ingredients: ['أجنحة دجاج', 'بهارات مشوية'], sizes: { 'طبق': 18 }, extras: [] },
+        { id: 'w2', name: 'أجنحة حارة', desc: 'أجنحة دجاج مشوية مع صلصة حارة.', ingredients: ['أجنحة دجاج', 'صلصة حارة'], sizes: { 'طبق': 18 }, extras: [] },
+        { id: 'w3', name: 'أجنحة باربيكيو', desc: 'أجنحة دجاج مشوية مع صلصة باربيكيو.', ingredients: ['أجنحة دجاج', 'صلصة باربيكيو'], sizes: { 'طبق': 18 }, extras: [] }
+      ]
+    },
+    salads: {
+      category: '🥗 سلطات',
+      items: [
+        { id: 's1', name: 'سلطة يونانية', desc: 'خس، خيار، طماطم كرزية، زيتون أسود وأخضر، فلفل حلو، جبنة، زيت زيتون، ليمون، زعتر.', ingredients: ['خس', 'خيار', 'طماطم كرزية', 'زيتون أسود', 'زيتون أخضر', 'فلفل حلو', 'جبنة', 'زيت زيتون', 'ليمون', 'زعتر فارسي'], sizes: { 'طبق': 23 }, extras: ['جوز +10', 'رمان +10'] },
+        { id: 's2', name: 'سلطة جرجير', desc: 'جرجير طازج، طماطم كرزية، بصل، حامض، صلصة خاصة، سماق.', ingredients: ['جرجير', 'طماطم كرزية', 'بصل', 'حامض', 'صلصة خاصة', 'سماق'], sizes: { 'طبق': 17 }, extras: ['جوز +10'] },
+        { id: 's3', name: 'سلطة سيزر', desc: 'خس، خبز فرنسي محمص، صلصة سيزر، طماطم كرزية، بارميزان.', ingredients: ['خس', 'خبز فرنسي', 'صلصة سيزر', 'طماطم كرزية', 'جبنة بارميزان'], sizes: { 'طبق': 18 }, extras: [] },
+        { id: 's4', name: 'تبولة', desc: 'بقندوس، بندورة، برغل، نعنع، ليمون، زيت زيتون.', ingredients: ['بقندوس', 'بندورة', 'برغل', 'نعنع', 'ليمون', 'زيت زيتون'], sizes: { 'طبق': 17 }, extras: [] }
+      ]
+    },
+    drinks: {
+      category: '🥤 مشروبات',
+      items: [
+        { id: 'd1', name: 'مشروب غازي', desc: 'مشروب غازي متنوع.', ingredients: ['مشروب غازي'], sizes: { 'صغير': 3, 'كبير': 5 }, extras: [] },
+        { id: 'd2', name: 'مياه معدنية', desc: 'مياه معدنية', ingredients: ['ماء'], sizes: { 'زجاجة': 3 }, extras: [] },
+        { id: 'd3', name: 'عصير كاي', desc: 'عصير كاي', ingredients: ['عصير'], sizes: { 'كوب': 5 }, extras: [] },
+        { id: 'd4', name: 'آيس كافيه', desc: 'آيس كافيه', ingredients: ['قهوة', 'حليب', 'ثلج'], sizes: { 'كوب': 6 }, extras: [] },
+        { id: 'd5', name: 'مشروب طاقة', desc: 'مشروب طاقة', ingredients: ['مشروب طاقة'], sizes: { 'علبة': 5 }, extras: [] }
+      ]
+    }
+  };
+
+  // flatten categories for search
+  const ALL_ITEMS = [];
+  Object.values(MENU).forEach(cat => {
+    cat.items.forEach(item => {
+      ALL_ITEMS.push({ ...item, category: cat.category });
+    });
+  });
+
+  // ----- state -----
+  let cart = [];
+  let currentCategory = null;
+  let currentItem = null;
+
+  // DOM refs
+  const homeView = document.getElementById('homeView');
+  const detailView = document.getElementById('detailView');
+  const detailContent = document.getElementById('detailContent');
+  const categoriesContainer = document.getElementById('categoriesContainer');
+  const productListContainer = document.getElementById('productListContainer');
+  const cartItemsContainer = document.getElementById('cartItemsContainer');
+  const cartCount = document.getElementById('cartCount');
+  const searchInput = document.getElementById('searchInput');
+
+  // render categories
+  function renderCategories() {
+    categoriesContainer.innerHTML = '';
+    const cats = [
+      { key: 'pizza', icon: 'fa-pizza-slice', label: 'بيتزا' },
+      { key: 'burger', icon: 'fa-hamburger', label: 'برجر' },
+      { key: 'pizzaburger', icon: 'fa-utensils', label: 'برجر بيتزا' },
+      { key: 'pasta', icon: 'fa-utensil-spoon', label: 'باستا' },
+      { key: 'appetizers', icon: 'fa-french-fries', label: 'مقبلات' },
+      { key: 'wings', icon: 'fa-drumstick-bite', label: 'جوانح' },
+      { key: 'salads', icon: 'fa-leaf', label: 'سلطات' },
+      { key: 'drinks', icon: 'fa-glass-cheers', label: 'مشروبات' }
+    ];
+    cats.forEach(c => {
+      const card = document.createElement('div');
+      card.className = 'cat-card';
+      card.innerHTML = `<i class="fas ${c.icon}"></i><span>${c.label}</span>`;
+      card.addEventListener('click', () => showCategory(c.key));
+      categoriesContainer.appendChild(card);
+    });
+  }
+
+  // show category products
+  function showCategory(catKey) {
+    currentCategory = catKey;
+    const cat = MENU[catKey];
+    if (!cat) return;
+    productListContainer.innerHTML = `<h3 style="margin:6px 0 10px;">${cat.category}</h3><div class="product-grid" id="productGrid"></div>`;
+    const grid = document.getElementById('productGrid');
+    cat.items.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <div class="img-placeholder"><i class="fas fa-pizza-slice"></i></div>
+        <div class="pname">${item.name}</div>
+        <div class="pdesc">${item.desc.substring(0, 40)}${item.desc.length>40?'...':''}</div>
+        <div class="pmeta">${Object.values(item.sizes)[0]} ₪</div>
+      `;
+      card.addEventListener('click', () => showDetail(item, catKey));
+      grid.appendChild(card);
+    });
+    // hide detail if open
+    detailView.classList.add('hidden');
+    homeView.classList.remove('hidden');
+    // scroll to product list
+    productListContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // show detail
+  function showDetail(item, catKey) {
+    currentItem = { ...item, catKey };
+    detailView.classList.remove('hidden');
+    homeView.classList.add('hidden');
+    renderDetail(item);
+  }
+
+  function renderDetail(item) {
+    const sizes = item.sizes || {};
+    const sizeKeys = Object.keys(sizes);
+    const defaultSize = sizeKeys[0] || '';
+
+    let html = `
+      <div class="detail-title">${item.name}</div>
+      <div class="detail-desc">${item.desc}</div>
+      <div class="detail-ingredients">
+        <h4><i class="fas fa-list-ul"></i> المكونات</h4>
+        <ul>${item.ingredients.map(ing => `<li>• ${ing}</li>`).join('')}</ul>
+      </div>
+    `;
+
+    // size selector (if more than one)
+    if (sizeKeys.length > 0) {
+      html += `<div class="size-selector">`;
+      sizeKeys.forEach(sk => {
+        const price = sizes[sk];
+        html += `<label><input type="radio" name="size" value="${sk}" ${sk===defaultSize?'checked':''}> ${sk} (${price} ₪)</label>`;
+      });
+      html += `</div>`;
+    }
+
+    // remove checkboxes (optional)
+    const removeOptions = ['بدون بصل', 'بدون مشروم', 'بدون زيتون', 'بدون فلفل'];
+    html += `<div class="remove-check">`;
+    removeOptions.forEach(opt => {
+      html += `<label><input type="checkbox" class="remove-opt" value="${opt}"> ${opt}</label>`;
+    });
+    html += `</div>`;
+
+    // extras
+    const extras = item.extras || [];
+    if (extras.length > 0) {
+      html += `<div class="extras-grid">`;
+      extras.forEach(ex => {
+        html += `<label><input type="checkbox" class="extra-opt" value="${ex}"> ${ex}</label>`;
+      });
+      html += `</div>`;
+    }
+
+    html += `<button class="add-btn" id="addToCartBtn"><i class="fas fa-plus-circle"></i> إضافة للطلب</button>`;
+
+    detailContent.innerHTML = html;
+
+    document.getElementById('addToCartBtn').addEventListener('click', () => {
+      const sizeEl = document.querySelector('input[name="size"]:checked');
+      const selectedSize = sizeEl ? sizeEl.value : 'طبق';
+      const selectedPrice = item.sizes[selectedSize] || Object.values(item.sizes)[0] || 0;
+
+      // read removals
+      const removals = [];
+      document.querySelectorAll('.remove-opt:checked').forEach(el => removals.push(el.value));
+      // read extras
+      const extrasSelected = [];
+      document.querySelectorAll('.extra-opt:checked').forEach(el => extrasSelected.push(el.value));
+
+      const notes = [];
+      removals.forEach(r => notes.push(`بدون ${r}`));
+      extrasSelected.forEach(e => notes.push(e));
+
+      const cartItem = {
+        id: item.id + '_' + Date.now(),
+        name: item.name,
+        size: selectedSize,
+        price: selectedPrice,
+        notes: notes.join(' • '),
+        qty: 1,
+        catKey: currentItem.catKey
+      };
+      cart.push(cartItem);
+      renderCart();
+      // feedback
+      const btn = document.getElementById('addToCartBtn');
+      const orig = btn.innerText;
+      btn.innerText = '✓ تم الإضافة';
+      setTimeout(() => btn.innerText = orig, 1000);
+    });
+  }
+
+  // cart
+  function renderCart() {
+    if (cart.length === 0) {
+      cartItemsContainer.innerHTML = `<div class="empty-cart">الطلب فارغ</div>`;
+      cartCount.innerText = '0';
+      return;
+    }
+    let html = '';
+    let total = 0;
+    cart.forEach((item, idx) => {
+      total += item.price * item.qty;
+      html += `
+        <div class="cart-item">
+          <div class="item-info">
+            <strong>${item.name} (${item.size})</strong>
+            <div class="notes">${item.notes || ''}</div>
+          </div>
+          <div class="cart-actions">
+            <button class="qty-dec" data-idx="${idx}">-</button>
+            <span class="qty">${item.qty}</span>
+            <button class="qty-inc" data-idx="${idx}">+</button>
+            <button class="delete-item" data-idx="${idx}"><i class="fas fa-trash-alt"></i></button>
+          </div>
+        </div>
+      `;
+    });
+    cartItemsContainer.innerHTML = html;
+    cartCount.innerText = cart.reduce((acc, i) => acc + i.qty, 0);
+
+    // attach events
+    document.querySelectorAll('.qty-inc').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const idx = parseInt(e.target.closest('button').dataset.idx);
+        cart[idx].qty += 1;
+        renderCart();
+      });
+    });
+    document.querySelectorAll('.qty-dec').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const idx = parseInt(e.target.closest('button').dataset.idx);
+        if (cart[idx].qty > 1) { cart[idx].qty -= 1; }
+        else { cart.splice(idx, 1); }
+        renderCart();
+      });
+    });
+    document.querySelectorAll('.delete-item').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const idx = parseInt(e.target.closest('button').dataset.idx);
+        cart.splice(idx, 1);
+        renderCart();
+      });
+    });
+  }
+
+  // search
+  function performSearch(query) {
+    const q = query.trim().toLowerCase();
+    if (q === '') {
+      if (currentCategory) showCategory(currentCategory);
+      else renderCategories();
+      return;
+    }
+    const results = ALL_ITEMS.filter(item =>
+      item.name.includes(q) ||
+      item.desc.includes(q) ||
+      item.ingredients.some(ing => ing.includes(q))
+    );
+    productListContainer.innerHTML = `<h3 style="margin:6px 0 10px;">نتائج البحث (${results.length})</h3><div class="product-grid" id="productGrid"></div>`;
+    const grid = document.getElementById('productGrid');
+    if (results.length === 0) {
+      grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:30px;">لا توجد نتائج</div>`;
+    } else {
+      results.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <div class="img-placeholder"><i class="fas fa-pizza-slice"></i></div>
+          <div class="pname">${item.name}</div>
+          <div class="pdesc">${item.desc.substring(0, 40)}${item.desc.length>40?'...':''}</div>
+          <div class="pmeta">${Object.values(item.sizes)[0]} ₪</div>
+        `;
+        // find category key
+        let catKey = 'pizza';
+        for (const [key, val] of Object.entries(MENU)) {
+          if (val.items.some(i => i.id === item.id)) { catKey = key; break; }
+        }
+        card.addEventListener('click', () => showDetail(item, catKey));
+        grid.appendChild(card);
+      });
+    }
+    detailView.classList.add('hidden');
+    homeView.classList.remove('hidden');
+  }
+
+  // back btn
+  document.getElementById('detailBackBtn').addEventListener('click', () => {
+    detailView.classList.add('hidden');
+    homeView.classList.remove('hidden');
+    if (currentCategory) showCategory(currentCategory);
+    else renderCategories();
+  });
+
+  // search input
+  searchInput.addEventListener('input', (e) => {
+    performSearch(e.target.value);
+  });
+
+  // init
+  renderCategories();
+  renderCart();
+</script>
+</body>
+</html>
