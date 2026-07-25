@@ -234,6 +234,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     };
   }
-
+window.renderHome = renderHome;
   renderHome();
 });
