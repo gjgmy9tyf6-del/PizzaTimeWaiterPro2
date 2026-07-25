@@ -1,0 +1,73 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "name": "مارغريتا",
+      "category": "بيتزا",
+      "description": "صلصة طماطم، جبنة موزاريلا",
+      "ingredients": [
+        "عجينة",
+        "صلصة طماطم",
+        "جبنة موزاريلا"
+      ],
+      "removableIngredients": [],
+      "extras": [
+        "جبنة إضافية"
+      ],
+      "image": "https://via.placeholder.com/300x200?text=Margherita",
+      "serving": "تقدم ساخنة",
+      "suggestions": [
+        "بيبسي",
+        "بطاطا"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "بيبروني",
+      "category": "بيتزا",
+      "description": "بيبروني، جبنة موزاريلا",
+      "ingredients": [
+        "عجينة",
+        "صلصة طماطم",
+        "جبنة موزاريلا",
+        "بيبروني"
+      ],
+      "removableIngredients": [
+        "بيبروني"
+      ],
+      "extras": [
+        "جبنة إضافية"
+      ],
+      "image": "https://via.placeholder.com/300x200?text=Pepperoni",
+      "serving": "تقدم ساخنة",
+      "suggestions": [
+        "بيبسي"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "برجر كلاسيك",
+      "category": "برجر",
+      "description": "برجر لحم مع الجبنة",
+      "ingredients": [
+        "خبز",
+        "لحم",
+        "جبنة",
+        "خس",
+        "بندورة"
+      ],
+      "removableIngredients": [
+        "خس",
+        "بندورة"
+      ],
+      "extras": [
+        "بطاطا"
+      ],
+      "image": "https://via.placeholder.com/300x200?text=Burger",
+      "serving": "مع البطاطا",
+      "suggestions": [
+        "كوكاكولا"
+      ]
+    }
+  ]
+}
